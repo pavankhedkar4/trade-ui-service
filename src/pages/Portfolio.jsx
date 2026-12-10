@@ -47,7 +47,7 @@ function Portfolio() {
           <h1>Your Portfolio</h1>
           <p>View all your holdings and securities</p>
         </div>
-        <Link to="/upstock-homepage" className="portfolio-back-link">
+        <Link to="/upstox-homepage" className="portfolio-back-link">
           ← Back to Dashboard
         </Link>
       </div>

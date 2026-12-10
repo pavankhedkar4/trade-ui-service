@@ -7,7 +7,7 @@
 ### Key Structure
 
 - **Entry**: [src/main.jsx](src/main.jsx) → [src/App.jsx](src/App.jsx) (React Router setup)
-- **Pages**: [src/pages/](src/pages/) contains route components - Homepage, Login, Signup, UpstockUser
+- **Pages**: [src/pages/](src/pages/) contains route components - Homepage, Login, Signup, UpstoxUser
 - **Styling**: Per-page CSS files in pages/ directory (not shared components)
 - **Build**: Vite with React Fast Refresh, ES modules
 
@@ -27,9 +27,9 @@ npm run preview      # Preview production build
 ### Backend Integration Points
 
 - **Login**: POST `http://localhost:8080/api/login/login-user` (expects username/password)
-- **Signup**: POST `http://localhost:8080/api/login/save-user` (expects formData: name, emailId, upstockId, username, password)
+- **Signup**: POST `http://localhost:8080/api/login/save-user` (expects formData: name, emailId, upstoxId, username, password)
 - **Auth Storage**: authCode saved to localStorage after signup/login
-- **Post-Signup Flow**: Redirects to `/upstock-user` route
+- **Post-Signup Flow**: Redirects to `/upstox-user` route
 
 ## Component & Data Patterns
 
@@ -59,7 +59,7 @@ const handleChange = (e) => {
 ### Routing (React Router v7)
 
 - **Router Container**: [src/App.jsx](src/App.jsx) defines all routes using `<Routes>`
-- **Paths**: `/` (Homepage), `/login`, `/signup`, `/upstock-user`
+- **Paths**: `/` (Homepage), `/login`, `/signup`, `/upstox-user`
 - **Navigation**: Use `<Link>` for nav, `window.location.href` for post-action redirects (see Signup)
 
 ## Project Conventions
