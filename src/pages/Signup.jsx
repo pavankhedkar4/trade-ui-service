@@ -8,7 +8,7 @@ function Signup() {
   const [formData, setFormData] = useState({
     name: "",
     emailId: "",
-    upstockId: "",
+    upstoxId: "",
     username: "",
     password: "",
   });
@@ -71,9 +71,9 @@ function Signup() {
 
           <div className="input-group">
             <input
-              name="upstockId"
+              name="upstoxId"
               className="signup-input"
-              placeholder="Upstock ID"
+              placeholder="Upstox ID"
               onChange={handleChange}
               required
             />

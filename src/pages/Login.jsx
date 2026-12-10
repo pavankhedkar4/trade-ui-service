@@ -4,7 +4,7 @@ import {
   loginUser,
   validateClient,
   getAccessCode,
-  getUpstockToken,
+  getUpstoxToken,
 } from "../services/authService";
 import axios from "axios";
 import "./Login.css";
@@ -34,35 +34,35 @@ function Login() {
       if (!accessCode) {
         setFeedbackType("info");
         setFeedbackMessage(
-          "Kindly complete the upstock account validation and click on refresh",
+          "Kindly complete the upstox account validation and click on refresh",
         );
         return;
       }
 
-      const tokenResponse = await getUpstockToken(accessCode, authToken);
-      const { upstockToken, upstockExtendedToken, payload } = tokenResponse;
+      const tokenResponse = await getUpstoxToken(accessCode, authToken);
+      const { upstoxToken, upstoxExtendedToken, payload } = tokenResponse;
 
-      if (!upstockToken) {
+      if (!upstoxToken) {
         setFeedbackType("error");
-        setFeedbackMessage("Unable to retrieve upstock token from server.");
+        setFeedbackMessage("Unable to retrieve upstox token from server.");
         return;
       }
 
-      localStorage.setItem("upstockToken", upstockToken);
-      if (upstockExtendedToken) {
-        localStorage.setItem("upstockExtendedToken", upstockExtendedToken);
+      localStorage.setItem("upstoxToken", upstoxToken);
+      if (upstoxExtendedToken) {
+        localStorage.setItem("upstoxExtendedToken", upstoxExtendedToken);
       }
-      localStorage.setItem("upstockData", JSON.stringify(payload));
+      localStorage.setItem("upstoxData", JSON.stringify(payload));
 
-      navigate("/upstock-homepage", {
+      navigate("/upstox-homepage", {
         state: {
-          upstockData: payload,
+          upstoxData: payload,
         },
       });
     } catch (error) {
       setFeedbackType("error");
       setFeedbackMessage(
-        error?.message || "Unable to verify upstock validation",
+        error?.message || "Unable to verify upstox validation",
       );
     }
   };
@@ -132,7 +132,7 @@ function Login() {
 
       setFeedbackType("success");
       setFeedbackMessage(
-        "Please complete the upstock validation and click on below button",
+        "Please complete the upstox validation and click on below button",
       );
 
       console.log("Opening redirect URL in new tab:", redirectUrl);

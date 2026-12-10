@@ -86,10 +86,10 @@ export const validateClient = async (authToken) => {
   };
 
   try {
-    console.log("Validating client for upstock");
+    console.log("Validating client for upstox");
 
     const response = await axios.get(
-      `${API_BASE_URL}/client/validate?clientCode=upstock`,
+      `${API_BASE_URL}/client/validate?clientCode=upstox`,
       {
         headers: {
           "Content-Type": "application/json",
@@ -196,13 +196,13 @@ const extractField = (data, keys) => {
   return null;
 };
 
-export const getUpstockToken = async (accessCode, authToken) => {
+export const getUpstoxToken = async (accessCode, authToken) => {
   if (!accessCode) {
-    throw new Error("Missing access code for upstock token request.");
+    throw new Error("Missing access code for upstox token request.");
   }
 
   if (!authToken) {
-    throw new Error("Missing auth token for upstock token request.");
+    throw new Error("Missing auth token for upstox token request.");
   }
 
   try {
@@ -210,7 +210,7 @@ export const getUpstockToken = async (accessCode, authToken) => {
       `${API_BASE_URL}/client/get-token`,
       null,
       {
-        params: { code: accessCode, clientCode: "upstock" },
+        params: { code: accessCode, clientCode: "upstox" },
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -221,17 +221,17 @@ export const getUpstockToken = async (accessCode, authToken) => {
     );
 
     const payload = response.data;
-    const upstockToken = extractField(payload, [
-      "upstockToken",
-      "upstock_token",
+    const upstoxToken = extractField(payload, [
+      "upstoxToken",
+      "upstox_token",
       "access_token",
       "token",
       "accessToken",
       "authToken",
     ]);
-    const upstockExtendedToken = extractField(payload, [
-      "upstockExtendedToken",
-      "upstock_extended_token",
+    const upstoxExtendedToken = extractField(payload, [
+      "upstoxExtendedToken",
+      "upstox_extended_token",
       "extended_token",
       "extendedToken",
       "refreshToken",
@@ -240,25 +240,25 @@ export const getUpstockToken = async (accessCode, authToken) => {
 
     const normalizedPayload = {
       ...payload,
-      upstockToken,
-      upstockExtendedToken,
+      upstoxToken,
+      upstoxExtendedToken,
     };
 
     return {
-      upstockToken,
-      upstockExtendedToken,
+      upstoxToken,
+      upstoxExtendedToken,
       payload: normalizedPayload,
     };
   } catch (error) {
-    console.error("Get upstock token error:", error);
+    console.error("Get upstox token error:", error);
     console.error("Error response:", error.response);
 
     if (!error.response) {
-      throw new Error("Unable to retrieve upstock token");
+      throw new Error("Unable to retrieve upstox token");
     }
 
     throw new Error(
-      error.response?.data?.message || "Unable to retrieve upstock token",
+      error.response?.data?.message || "Unable to retrieve upstox token",
     );
   }
 };
@@ -306,7 +306,7 @@ export const getHoldings = async (authToken) => {
 
   try {
     const response = await axios.get(`${API_BASE_URL}/client/holdings`, {
-      params: { clientCode: "upstock" },
+      params: { clientCode: "upstox" },
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",

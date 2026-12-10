@@ -1,4 +1,4 @@
-/* Upstock User Page Styles - Traditional Webpage Design */
+/* Upstox User Page Styles - Traditional Webpage Design */
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -6,7 +6,7 @@ body {
   color: #333;
 }
 
-.upstock-container {
+.upstox-container {
   min-height: 100vh;
   background-color: #f8f9fa;
   display: flex;
@@ -16,7 +16,7 @@ body {
   padding: 20px;
 }
 
-.upstock-card {
+.upstox-card {
   background: white;
   border-radius: 8px;
   padding: 40px;
@@ -27,14 +27,14 @@ body {
   border: 1px solid #e9ecef;
 }
 
-.upstock-title {
+.upstox-title {
   color: #2c3e50;
   font-size: 28px;
   font-weight: 600;
   margin-bottom: 10px;
 }
 
-.upstock-subtitle {
+.upstox-subtitle {
   color: #6c757d;
   font-size: 16px;
   margin-bottom: 30px;
@@ -241,13 +241,13 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .upstock-card {
+  .upstox-card {
     padding: 30px 20px;
     margin: 20px;
     max-width: none;
   }
 
-  .upstock-title {
+  .upstox-title {
     font-size: 24px;
   }
 

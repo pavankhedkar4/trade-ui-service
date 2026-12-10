@@ -1,8 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
-import "./UpstockUser.css";
+import "./UpstoxUser.css";
 
-function UpstockUser() {
+function UpstoxUser() {
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
   const [isValidated, setIsValidated] = useState(false);
@@ -81,11 +81,11 @@ function UpstockUser() {
   };
 
   return (
-    <div className="upstock-container">
-      <div className="upstock-card">
-        <h2 className="upstock-title">Upstock Account Vefication</h2>
-        <p className="upstock-subtitle">
-          Enter the mobile number to verify your upstock account
+    <div className="upstox-container">
+      <div className="upstox-card">
+        <h2 className="upstox-title">Upstox Account Vefication</h2>
+        <p className="upstox-subtitle">
+          Enter the mobile number to verify your upstox account
         </p>
 
         <div className="step-indicator">
@@ -148,4 +148,4 @@ function UpstockUser() {
   );
 }
 
-export default UpstockUser;
+export default UpstoxUser;
